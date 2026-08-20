@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Display a list of predefined database servers to login with just one click.
  * Don't use this in production environment unless the access is restricted
@@ -13,64 +14,64 @@ class OneClickLogin extends Adminer\Plugin
 	/** @access protected */
 	protected $servers, $driver;
 
-	protected $translations = array(
-		'cs' => array(
-			'' => 'Zobrazuje seznam předdefinovaných databázových serverů pro přihlášení jediným kliknutím',
-			'Server' => 'Server',
+	protected $translations = [
+		'cs' => [
+			''         => 'Zobrazuje seznam předdefinovaných databázových serverů pro přihlášení jediným kliknutím',
+			'Server'   => 'Server',
 			'Username' => 'Uživatel',
 			'Database' => 'Databáze',
-			'Action' => 'Akce',
-			'Enter' => 'Přihlásit se',
-		),
-		'de' => array(
-			'' => 'Zeigt eine Liste vordefinierter Datenbankserver zur Anmeldung mit einem Klick',
-			'Server' => 'Server',
+			'Action'   => 'Akce',
+			'Enter'    => 'Přihlásit se',
+		],
+		'de' => [
+			''         => 'Zeigt eine Liste vordefinierter Datenbankserver zur Anmeldung mit einem Klick',
+			'Server'   => 'Server',
 			'Username' => 'Benutzer',
 			'Database' => 'Datenbank',
-			'Action' => 'Aktion',
-			'Enter' => 'Login',
-		),
-		'pl' => array(
-			'' => 'Wyświetla listę predefiniowanych serwerów baz danych do logowania jednym kliknięciem',
-			'Server' => 'Serwer',
+			'Action'   => 'Aktion',
+			'Enter'    => 'Login',
+		],
+		'pl' => [
+			''         => 'Wyświetla listę predefiniowanych serwerów baz danych do logowania jednym kliknięciem',
+			'Server'   => 'Serwer',
 			'Username' => 'Użytkownik',
 			'Database' => 'Baza danych',
-			'Action' => 'Czynność',
-			'Enter' => 'Zaloguj się',
-		),
-		'ro' => array(
-			'' => 'Afișează o listă de servere de baze de date predefinite pentru autentificare cu un singur clic',
-			'Server' => 'Server',
+			'Action'   => 'Czynność',
+			'Enter'    => 'Zaloguj się',
+		],
+		'ro' => [
+			''         => 'Afișează o listă de servere de baze de date predefinite pentru autentificare cu un singur clic',
+			'Server'   => 'Server',
 			'Username' => 'Nume de utilizator',
 			'Database' => 'Baza de date',
-			'Action' => 'Acțiune',
-			'Enter' => 'Intră',
-		),
-		'ja' => array(
-			'' => 'ワンクリックでログインできる定義済みデータベースサーバーの一覧を表示します',
-			'Server' => 'サーバー',
+			'Action'   => 'Acțiune',
+			'Enter'    => 'Intră',
+		],
+		'ja' => [
+			''         => 'ワンクリックでログインできる定義済みデータベースサーバーの一覧を表示します',
+			'Server'   => 'サーバー',
 			'Username' => 'ユーザー名',
 			'Database' => 'データベース',
-			'Action' => '動作',
-			'Enter' => 'ログイン',
-		),
-		'hr' => array(
-			'' => 'Prikazuje popis unaprijed definiranih poslužitelja baze podataka za prijavu jednim klikom',
-			'Server' => 'Poslužitelj',
+			'Action'   => '動作',
+			'Enter'    => 'ログイン',
+		],
+		'hr' => [
+			''         => 'Prikazuje popis unaprijed definiranih poslužitelja baze podataka za prijavu jednim klikom',
+			'Server'   => 'Poslužitelj',
 			'Username' => 'Korisničko ime',
 			'Database' => 'Baza podataka',
-			'Action' => 'Radnja',
-			'Enter' => 'Prijava',
-		),
-		'ru' => array(
-			'' => 'Показывает список предопределенных серверов базы данных для входа в один клик',
-			'Server' => 'Сервер',
+			'Action'   => 'Radnja',
+			'Enter'    => 'Prijava',
+		],
+		'ru' => [
+			''         => 'Показывает список предопределенных серверов базы данных для входа в один клик',
+			'Server'   => 'Сервер',
 			'Username' => 'Пользователь',
 			'Database' => 'База данных',
-			'Action' => 'Действие',
-			'Enter' => 'Вход',
-		),
-	);
+			'Action'   => 'Действие',
+			'Enter'    => 'Вход',
+		],
+	];
 
 	/**
 	 * Set supported servers
@@ -80,10 +81,11 @@ class OneClickLogin extends Adminer\Plugin
 	public function __construct($servers, $driver = "server")
 	{
 		$this->servers = $servers;
-		$this->driver = $driver;
+		$this->driver  = $driver;
 
 		if ($_POST["auth"] && isset($this->servers[$_POST["auth"]["server"]])) {
 			$profiles = $this->hostProfiles($_POST["auth"]["server"], $this->servers[$_POST["auth"]["server"]]);
+
 			if (isset($profiles[0]["driver"])) {
 				$_POST["auth"]["driver"] = $profiles[0]["driver"];
 			}
@@ -156,12 +158,13 @@ class OneClickLogin extends Adminer\Plugin
 			<?php
 			$j=0;
 
-			foreach($this->servers as $host => $server):
-				foreach($this->hostProfiles($host, $server) as $profile):
+			foreach ($this->servers as $host => $server):
+				foreach ($this->hostProfiles($host, $server) as $profile):
 					$databases = $profile['databases'] ?? "";
+
 					$j++;
 
-					if (!is_array($databases)) {
+					if (! is_array($databases)) {
 						$databases = [$databases => $databases];
 					}
 
@@ -220,13 +223,13 @@ class OneClickLogin extends Adminer\Plugin
 
 		$normalized = [];
 		foreach ($profiles as $profile) {
-			if (!is_array($profile)) {
+			if (! is_array($profile)) {
 				continue;
 			}
 
-			$profileHost = $profile['host'] ?? $host;
+			$profileHost     = $profile['host'] ?? $host;
 			$profile['host'] = $profileHost;
-			$normalized[] = $profile;
+			$normalized[]    = $profile;
 		}
 
 		return $normalized;
